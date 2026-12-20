@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA HUB</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #090910;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 92%;
+    max-width: 440px;
+    background: #171721;
+    border: 1px solid #7136b5;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.header {
+    background: #321653;
+    padding: 20px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.version {
+    font-size: 11px;
+    color: #c5a5ed;
+}
+
+.tabs {
+    display: flex;
+    background: #11111a;
+}
+
+.tabs button {
+    flex: 1;
+    padding: 15px 5px;
+    background: transparent;
+    color: #aaa;
+    border: none;
+    font-size: 13px;
+}
+
+.tabs button.active {
+    background: #7136b5;
+    color: white;
+}
+
+.content {
+    padding: 20px;
+    min-height: 250px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.setting {
+    background: #242432;
+    padding: 14px;
+    margin: 12px 0;
+    border-radius: 9px;
+}
+
+.setting label {
+    display: block;
+    margin-bottom: 12px;
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: #a45aff;
+}
+
+input[type=checkbox] {
+    accent-color: #a45aff;
+}
+
+.footer {
+    text-align: center;
+    color: #777;
+    font-size: 11px;
+    padding: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        NOVA HUB
+        <div class="version">BROWSER PROTOTYPE v1.0</div>
+    </div>
+
+    <div class="tabs">
+        <button class="active" onclick="openTab('combat',this)">Combat</button>
+        <button onclick="openTab('visuals',this)">Visuals</button>
+        <button onclick="openTab('misc',this)">Misc</button>
+    </div>
+
+    <div class="content">
+
+        <div id="combat" class="page active">
+            <h3>Combat Settings</h3>
+
+            <div class="setting">
+                <label>Practice Mode</label>
+                <input type="checkbox">
+            </div>
+
+            <div class="setting">
+                <label>FOV Size: <span id="fovValue">90</span></label>
+                <input type="range" min="10" max="300" value="90"
+                oninput="fovValue.innerText=this.value">
+            </div>
+
+            <div class="setting">
+                <label>Hit Chance Demo: <span id="chanceValue">50</span>%</label>
+                <input type="range" min="0" max="100" value="50"
+                oninput="chanceValue.innerText=this.value">
+            </div>
+        </div>
+
+        <div id="visuals" class="page">
+            <h3>Visual Settings</h3>
+
+            <div class="setting">
+                <label><input type="checkbox"> Show FOV Preview</label>
+            </div>
+
+            <div class="setting">
+                <label><input type="checkbox"> Show Player Labels Demo</label>
+            </div>
+        </div>
+
+        <div id="misc" class="page">
+            <h3>Miscellaneous</h3>
+
+            <div class="setting">
+                <label><input type="checkbox"> Enable Interface Animations</label>
+            </div>
+
+            <div class="setting">
+                <label>Interface Scale</label>
+                <input type="range" min="50" max="150" value="100">
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        NOVA HUB • UI TEST BUILD
+    </div>
+
+</div>
+
+<script>
+function openTab(name, button) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.querySelectorAll('.tabs button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    document.getElementById(name).classList.add('active');
+    button.classList.add('active');
+}
+</script>
+
+</body>
+</html>
