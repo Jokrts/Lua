@@ -1,8 +1,10 @@
--- Roblox Lua Project
+-- LUA GUI PROJECT
 -- Version 1.0
 
-print("Script loaded successfully!")
+local Window = {
+    Title = "NOVA HUB",
+    Version = "1.0",
+    Visible = true
+}
 
-local ProjectName = "Lua GUI"
-
-print(ProjectName)
+print(Window.Title .. " loaded!")
